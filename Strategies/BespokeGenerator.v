@@ -274,7 +274,7 @@ Definition prop_InsertInsert :=
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v'" (fun _ => arbitrary) (fun _ v' => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (nat · (nat · (Tree · ∅)))))
-	(fun '(v', (v, (k', (k, (t, _))))) => (insert k v (insert k' v' t) =|= if k =? k' then insert k v t else insert k' v' (insert k v t))))))))).
+	(fun '(v', (v, (k', (k, (t, _))))) => (insert k v (insert k' v' t) =~= if k =? k' then insert k v t else insert k' v' (insert k v t))))))))).
 
 Definition test_prop_InsertInsert := (runLoop number_of_trials prop_InsertInsert).
 (*! QuickProp test_prop_InsertInsert. *)
@@ -286,7 +286,7 @@ Definition prop_InsertDelete :=
 	ForAll "k'" (fun _ => arbitrary) (fun _ k' => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (nat · (Tree · ∅))))
-	(fun '(v, (k', (k, (t, _)))) => ((insert k v (delete k' t) =|= if k =? k' then insert k v t else delete k' (insert k v t))))))))).
+	(fun '(v, (k', (k, (t, _)))) => ((insert k v (delete k' t) =~= if k =? k' then insert k v t else delete k' (insert k v t))))))))).
 
 Definition test_prop_InsertDelete := (runLoop number_of_trials prop_InsertDelete).
 (*! QuickProp test_prop_InsertDelete. *)
@@ -299,7 +299,7 @@ Definition prop_InsertUnion :=
 	ForAll "k" (fun _ => arbitrary) (fun _ k => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (Tree · (Tree · ∅))))
-	(fun '(v, (k, (t', (t, _)))) => (insert k v (union t t') =|= union (insert k v t) t')))))))).
+	(fun '(v, (k, (t', (t, _)))) => (insert k v (union t t') =~= union (insert k v t) t')))))))).
 
 Definition test_prop_InsertUnion := (runLoop number_of_trials prop_InsertUnion).
 (*! QuickProp test_prop_InsertUnion. *)
@@ -311,7 +311,7 @@ Definition prop_DeleteInsert :=
 	ForAll "k'" (fun _ => arbitrary) (fun _ n => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v'" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (nat · (Tree · ∅))))
-	(fun '(v', (k', (k, (t, _)))) => (delete k (insert k' v' t) =|= if k =? k' then delete k t else insert k' v' (delete k t)))))))).
+	(fun '(v', (k', (k, (t, _)))) => (delete k (insert k' v' t) =~= if k =? k' then delete k t else insert k' v' (delete k t)))))))).
 
 Definition test_prop_DeleteInsert := (runLoop number_of_trials prop_DeleteInsert).
 (*! QuickProp test_prop_DeleteInsert. *)
@@ -322,7 +322,7 @@ Definition prop_DeleteDelete :=
 	ForAll "k" (fun _ => arbitrary) (fun _ t => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "k'" (fun _ => arbitrary) (fun _ n => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (Tree · ∅)))
-	(fun '(k', (k, (t, _))) => ((delete k (delete k' t) =|= delete k' (delete k t)))))))).
+	(fun '(k', (k, (t, _))) => ((delete k (delete k' t) =~= delete k' (delete k t)))))))).
 
 Definition test_prop_DeleteDelete := (runLoop number_of_trials prop_DeleteDelete).
 (*! QuickProp test_prop_DeleteDelete. *)
@@ -334,7 +334,7 @@ Definition prop_DeleteUnion :=
 	Implies (Tree · _) (fun '(t', _) => isBST t') (
 	ForAll "k" (fun _ => arbitrary) (fun _ k => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (Tree · (Tree · ∅)))
-	(fun '(k, (t', (t, _))) => (delete k (union t t') =|= union (delete k t) (delete k t')))))))).
+	(fun '(k, (t', (t, _))) => (delete k (union t t') =~= union (delete k t) (delete k t')))))))).
 
 Definition test_prop_DeleteUnion := (runLoop number_of_trials prop_DeleteUnion).
 (*! QuickProp test_prop_DeleteUnion. *)
@@ -347,7 +347,7 @@ Definition prop_UnionDeleteInsert :=
 	ForAll "k" (fun _ => arbitrary) (fun _ k => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (Tree · (Tree · ∅))))
-	(fun '(v, (k, (t', (t, _)))) => ((union (delete k t) (insert k v t') =|= insert k v (union t t')))))))))).
+	(fun '(v, (k, (t', (t, _)))) => ((union (delete k t) (insert k v t') =~= insert k v (union t t')))))))))).
 
 Definition test_prop_UnionDeleteInsert := (runLoop number_of_trials prop_UnionDeleteInsert).
 (*! QuickProp test_prop_UnionDeleteInsert. *)
@@ -356,7 +356,7 @@ Definition prop_UnionUnionIdem :=
 	@ForAll _ ∅ "t" bespoke (fun s _ => bespoke s) (fun _ => shrink) (fun _ => show) (
 	Implies (Tree · ∅) (fun '(t, _) => isBST t) (
 	Check (Tree · ∅)
-	(fun '(t, _) => (union t t =|= t)))).
+	(fun '(t, _) => (union t t =~= t)))).
 
 Definition test_prop_UnionUnionIdem := (runLoop number_of_trials prop_UnionUnionIdem).
 (*! QuickProp test_prop_UnionUnionIdem. *)

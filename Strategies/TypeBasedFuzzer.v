@@ -141,7 +141,7 @@ Definition prop_InsertInsert :=
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v'" (fun _ => arbitrary) (fun _ v' => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (nat · (nat · (Tree · ∅)))))
-	(fun '(v', (v, (k', (k, (t, _))))) => (insert k v (insert k' v' t) =|= if k =? k' then insert k v t else insert k' v' (insert k v t))))))))).
+	(fun '(v', (v, (k', (k, (t, _))))) => (insert k v (insert k' v' t) =~= if k =? k' then insert k v t else insert k' v' (insert k v t))))))))).
 
 Definition test_prop_InsertInsert := (fuzzLoop number_of_trials prop_InsertInsert (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_InsertInsert. *)
@@ -153,7 +153,7 @@ Definition prop_InsertDelete :=
 	ForAll "k'" (fun _ => arbitrary) (fun _ k' => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (nat · (Tree · ∅))))
-	(fun '(v, (k', (k, (t, _)))) => ((insert k v (delete k' t) =|= if k =? k' then insert k v t else delete k' (insert k v t))))))))).
+	(fun '(v, (k', (k, (t, _)))) => ((insert k v (delete k' t) =~= if k =? k' then insert k v t else delete k' (insert k v t))))))))).
 
 Definition test_prop_InsertDelete := (fuzzLoop number_of_trials prop_InsertDelete (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_InsertDelete. *)
@@ -166,7 +166,7 @@ Definition prop_InsertUnion :=
 	ForAll "k" (fun _ => arbitrary) (fun _ k => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (Tree · (Tree · ∅))))
-	(fun '(v, (k, (t', (t, _)))) => (insert k v (union t t') =|= union (insert k v t) t')))))))).
+	(fun '(v, (k, (t', (t, _)))) => (insert k v (union t t') =~= union (insert k v t) t')))))))).
 
 Definition test_prop_InsertUnion := (fuzzLoop number_of_trials prop_InsertUnion (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_InsertUnion. *)
@@ -178,7 +178,7 @@ Definition prop_DeleteInsert :=
 	ForAll "k'" (fun _ => arbitrary) (fun _ n => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v'" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (nat · (Tree · ∅))))
-	(fun '(v', (k', (k, (t, _)))) => (delete k (insert k' v' t) =|= if k =? k' then delete k t else insert k' v' (delete k t)))))))).
+	(fun '(v', (k', (k, (t, _)))) => (delete k (insert k' v' t) =~= if k =? k' then delete k t else insert k' v' (delete k t)))))))).
 
 Definition test_prop_DeleteInsert := (fuzzLoop number_of_trials prop_DeleteInsert (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_DeleteInsert. *)
@@ -189,7 +189,7 @@ Definition prop_DeleteDelete :=
 	ForAll "k" (fun _ => arbitrary) (fun _ t => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "k'" (fun _ => arbitrary) (fun _ n => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (Tree · ∅)))
-	(fun '(k', (k, (t, _))) => ((delete k (delete k' t) =|= delete k' (delete k t)))))))).
+	(fun '(k', (k, (t, _))) => ((delete k (delete k' t) =~= delete k' (delete k t)))))))).
 
 Definition test_prop_DeleteDelete := (fuzzLoop number_of_trials prop_DeleteDelete (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_DeleteDelete. *)
@@ -201,7 +201,7 @@ Definition prop_DeleteUnion :=
 	Implies (Tree · _) (fun '(t', _) => isBST t') (
 	ForAll "k" (fun _ => arbitrary) (fun _ k => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (Tree · (Tree · ∅)))
-	(fun '(k, (t', (t, _))) => (delete k (union t t') =|= union (delete k t) (delete k t')))))))).
+	(fun '(k, (t', (t, _))) => (delete k (union t t') =~= union (delete k t) (delete k t')))))))).
 
 Definition test_prop_DeleteUnion := (fuzzLoop number_of_trials prop_DeleteUnion (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_DeleteUnion. *)
@@ -214,7 +214,7 @@ Definition prop_UnionDeleteInsert :=
 	ForAll "k" (fun _ => arbitrary) (fun _ k => arbitrary) (fun _ => shrink) (fun _ => show) (
 	ForAll "v" (fun _ => arbitrary) (fun _ v => arbitrary) (fun _ => shrink) (fun _ => show) (
 	Check (nat · (nat · (Tree · (Tree · ∅))))
-	(fun '(v, (k, (t', (t, _)))) => ((union (delete k t) (insert k v t') =|= insert k v (union t t')))))))))).
+	(fun '(v, (k, (t', (t, _)))) => ((union (delete k t) (insert k v t') =~= insert k v (union t t')))))))))).
 
 Definition test_prop_UnionDeleteInsert := (fuzzLoop number_of_trials prop_UnionDeleteInsert (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_UnionDeleteInsert. *)
@@ -223,7 +223,7 @@ Definition prop_UnionUnionIdem :=
 	ForAll "t" (fun _ => arbitrary) (fun _ => fuzz) (fun _ => shrink) (fun _ => show) (
 	Implies (Tree · ∅) (fun '(t, _) => isBST t) (
 	Check (Tree · ∅)
-	(fun '(t, _) => (union t t =|= t)))).
+	(fun '(t, _) => (union t t =~= t)))).
 
 Definition test_prop_UnionUnionIdem := (fuzzLoop number_of_trials prop_UnionUnionIdem (HeapSeedPool.(mkPool) tt) HillClimbingUtility).
 (*! QuickProp test_prop_UnionUnionIdem. *)
