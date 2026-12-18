@@ -1,6 +1,7 @@
 From QuickChick Require Import QuickChick.
 
 From PropLang Require Import PropLang.
+From BSTProplang Require Import CaseReport.
 Set Warnings "-extraction-opaque-accessed,-extraction".
 
 From BSTProplang Require Import TypeBasedFuzzer.
@@ -8,24 +9,24 @@ From BSTProplang Require Import TypeBasedFuzzer.
 Axiom num_tests : nat. 
 Extract Constant num_tests => "max_int".
 
-Definition qctest_test_prop_InsertValid := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_InsertValid))) ++ "}")).
-Definition qctest_test_prop_DeleteValid := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_DeleteValid))) ++ "}")).
-Definition qctest_test_prop_UnionValid := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_UnionValid))) ++ "}")).
-Definition qctest_test_prop_InsertPost := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_InsertPost))) ++ "}")).
-Definition qctest_test_prop_DeletePost := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_DeletePost))) ++ "}")).
-Definition qctest_test_prop_UnionPost := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_UnionPost))) ++ "}")).
-Definition qctest_test_prop_InsertModel := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_InsertModel))) ++ "}")).
-Definition qctest_test_prop_DeleteModel := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_DeleteModel))) ++ "}")).
-Definition qctest_test_prop_UnionModel := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_UnionModel))) ++ "}")).
-Definition qctest_test_prop_InsertInsert := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_InsertInsert))) ++ "}")).
-Definition qctest_test_prop_InsertDelete := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_InsertDelete))) ++ "}")).
-Definition qctest_test_prop_InsertUnion := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_InsertUnion))) ++ "}")).
-Definition qctest_test_prop_DeleteInsert := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_DeleteInsert))) ++ "}")).
-Definition qctest_test_prop_DeleteDelete := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_DeleteDelete))) ++ "}")).
-Definition qctest_test_prop_DeleteUnion := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_DeleteUnion))) ++ "}")).
-Definition qctest_test_prop_UnionDeleteInsert := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_UnionDeleteInsert))) ++ "}")).
-Definition qctest_test_prop_UnionUnionIdem := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_UnionUnionIdem))) ++ "}")).
-Definition qctest_test_prop_UnionUnionAssoc := (fun _ : unit => print_extracted_coq_string ("{" ++ show (withTime(fun tt => (invoke test_prop_UnionUnionAssoc))) ++ "}")).
+Definition qctest_test_prop_InsertValid := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_InsertValid))) ++ "}")).
+Definition qctest_test_prop_DeleteValid := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_DeleteValid))) ++ "}")).
+Definition qctest_test_prop_UnionValid := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_UnionValid))) ++ "}")).
+Definition qctest_test_prop_InsertPost := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_InsertPost))) ++ "}")).
+Definition qctest_test_prop_DeletePost := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_DeletePost))) ++ "}")).
+Definition qctest_test_prop_UnionPost := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_UnionPost))) ++ "}")).
+Definition qctest_test_prop_InsertModel := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_InsertModel))) ++ "}")).
+Definition qctest_test_prop_DeleteModel := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_DeleteModel))) ++ "}")).
+Definition qctest_test_prop_UnionModel := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_UnionModel))) ++ "}")).
+Definition qctest_test_prop_InsertInsert := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_InsertInsert))) ++ "}")).
+Definition qctest_test_prop_InsertDelete := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_InsertDelete))) ++ "}")).
+Definition qctest_test_prop_InsertUnion := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_InsertUnion))) ++ "}")).
+Definition qctest_test_prop_DeleteInsert := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_DeleteInsert))) ++ "}")).
+Definition qctest_test_prop_DeleteDelete := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_DeleteDelete))) ++ "}")).
+Definition qctest_test_prop_DeleteUnion := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_DeleteUnion))) ++ "}")).
+Definition qctest_test_prop_UnionDeleteInsert := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_UnionDeleteInsert))) ++ "}")).
+Definition qctest_test_prop_UnionUnionIdem := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_UnionUnionIdem))) ++ "}")).
+Definition qctest_test_prop_UnionUnionAssoc := (fun _ : unit => print_extracted_coq_string ("{" ++ show_report (withTime(fun tt => (invoke test_prop_UnionUnionAssoc))) ++ "}")).
 
 Parameter OCamlString : Type.
 Extract Constant OCamlString => "string".
@@ -63,5 +64,17 @@ let () =
   Sys.argv.(1) |> qctest_map ; flush stdout;
 ".
 
+
+(* `--seed N` seeds QuickChick's random state, so that the same seed reproduces
+   the same trial (the same number of tests and the same counterexample).
+   Without it the state is seeded from the system, as before. *)
+Extract Constant newRandomSeed => "
+  (let rec seed_arg i =
+     if i + 1 >= Array.length Sys.argv then None
+     else if Sys.argv.(i) = ""--seed"" then Some (int_of_string Sys.argv.(i + 1))
+     else seed_arg (i + 1) in
+   match seed_arg 1 with
+   | Some seed -> Random.State.make [| seed |]
+   | None -> Random.State.make_self_init ())".
 
 Extraction "TypeBasedFuzzer_test_runner.ml" sample1 runLoop qctest_test_prop_InsertValid qctest_test_prop_DeleteValid qctest_test_prop_UnionValid qctest_test_prop_InsertPost qctest_test_prop_DeletePost qctest_test_prop_UnionPost qctest_test_prop_InsertModel qctest_test_prop_DeleteModel qctest_test_prop_UnionModel qctest_test_prop_InsertInsert qctest_test_prop_InsertDelete qctest_test_prop_InsertUnion qctest_test_prop_DeleteInsert qctest_test_prop_DeleteDelete qctest_test_prop_DeleteUnion qctest_test_prop_UnionDeleteInsert qctest_test_prop_UnionUnionIdem qctest_test_prop_UnionUnionAssoc  qctest_map.
