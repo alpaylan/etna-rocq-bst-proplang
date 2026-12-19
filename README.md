@@ -29,5 +29,13 @@ them). `Replay` runs the properties of `Src/Spec.v`; the strategies in
 `Strategies/` inline the same properties in PropLang.
 
 `--seed N` after the property name seeds QuickChick's random state, so the
-same seed reproduces the same trial. It works for the three generator
-strategies and for the two fuzzers.
+same seed reproduces the same trial. For the three generator strategies it
+does: the same tests count and counterexample. The two fuzzers take it as well
+and draw all their randomness from it, but QuickChick's fuzzing stub also
+reads the CPU clock (`Sys.time`) to compute the energy of an input, so their
+runs are not reproducible by construction: `BespokeFuzzer` repeated exactly in
+every run I tried, `TypeBasedFuzzer` did not (with the clock fixed it does).
+`BespokeParallelGenerator`, listed in `etna.toml`, has no runner here (its
+strategy file and `steps.json` entry were removed in `c7a2b00`), and PropLang's
+`parLoop` seeds its workers with `Random.State.make_self_init`, so it could not
+honour a seed either.
